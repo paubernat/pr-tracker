@@ -1,0 +1,8 @@
+<svg width="168" height="32" viewBox="0 0 168 32" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="prtracker">
+  <path d="M9 9.5 V22.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+  <path d="M9 12.5 C9 18, 14 18.5, 18.5 18.5 L23 18.5" stroke="var(--accent, #58a6ff)" stroke-width="2.2" stroke-linecap="round" fill="none"></path>
+  <circle cx="9" cy="7.5" r="3" fill="none" stroke="currentColor" stroke-width="2.2"></circle>
+  <circle cx="9" cy="24.5" r="3" fill="none" stroke="currentColor" stroke-width="2.2"></circle>
+  <circle cx="25" cy="18.5" r="3" fill="var(--accent, #58a6ff)"></circle>
+  <text x="42" y="22" font-family="&#39;Geist&#39;, system-ui, sans-serif" font-size="20" font-weight="600" letter-spacing="-0.02em" fill="currentColor">prtracker</text>
+</svg>

@@ -1,0 +1,37 @@
+<!-- @dsCard group="Brand" viewport="700x200" name="Logo" subtitle="The branch-merge mark + wordmark — accent node sits on var(--accent)" -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body{ margin:0; padding:0; background:var(--bg-canvas); font-family:var(--font-sans); display:flex; }
+  .panel{ flex:1; display:flex; align-items:center; justify-content:center; gap:14px; padding:30px; }
+  .dark{ background:var(--slate-950); color:#f3f5f9; }
+  .light{ background:#fff; color:#1a1f29; }
+  .wm{ font-size:30px; font-weight:600; letter-spacing:-0.03em; }
+  .mark{ display:flex; flex-direction:column; align-items:center; gap:9px; }
+  .cap{ font-family:var(--font-mono); font-size:10px; opacity:.55; }
+  svg .accent{ color:var(--blue-400); }
+</style>
+</head>
+<body>
+  <div class="panel dark">
+    <span class="mark">
+      <svg width="40" height="40" viewBox="0 0 32 32" fill="none">
+        <path d="M9 9.5 V22.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M9 12.5 C9 18, 14 18.5, 18.5 18.5 L23 18.5" stroke="#58a6ff" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <circle cx="9" cy="7.5" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <circle cx="9" cy="24.5" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <circle cx="25" cy="18.5" r="3" fill="#58a6ff"/>
+      </svg>
+      <span class="cap">logomark</span>
+    </span>
+    <span class="wm">prtracker</span>
+  </div>
+  <div class="panel light">
+    <span class="wm">prtracker</span>
+    <span class="cap">on light</span>
+  </div>
+</body>
+</html>

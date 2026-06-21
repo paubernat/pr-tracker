@@ -1,0 +1,70 @@
+<!-- @dsCard group="Components" viewport="700x460" name="Display" subtitle="Cards, badges, avatars, tabs" -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body{ margin:0; padding:24px; background:var(--bg-canvas); font-family:var(--font-sans); }
+  .sec{ margin-bottom:20px; }
+  .lbl{ text-transform:uppercase; letter-spacing:var(--tracking-caps); font-size:10px; font-weight:600;
+    color:var(--text-subtle); margin-bottom:11px; }
+  .row{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  p{ color:var(--text-body); font-size:13px; line-height:1.6; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script type="text/babel">
+  const { Card, Badge, Avatar, AvatarGroup, Tabs, IconButton, Button } = window.PrtrackerDesignSystem_2268ce;
+  const I = ({ n, s=14 }) => { const r = React.useRef(); React.useEffect(()=>{ if(r.current){ r.current.innerHTML=`<i data-lucide="${n}"></i>`; lucide.createIcons({ attrs:{width:s,height:s} }); } }); return <span ref={r} style={{display:'inline-flex'}}/>; };
+
+  function Demo(){
+    const [tab,setTab] = React.useState('summary');
+    return (
+      <div>
+        <div className="sec"><div className="lbl">Badges — PR state</div>
+          <div className="row">
+            <Badge variant="open" dot>Open</Badge>
+            <Badge variant="merged" dot>Merged</Badge>
+            <Badge variant="closed" dot>Closed</Badge>
+            <Badge variant="draft" dot>Draft</Badge>
+            <Badge variant="info" icon={<I n="bot" s={12}/>}>renovate[bot]</Badge>
+            <Badge variant="neutral" square>+1,204 −38</Badge>
+          </div>
+        </div>
+        <div className="sec"><div className="lbl">Avatars</div>
+          <div className="row">
+            <Avatar name="Pau Soler" status="online" />
+            <Avatar name="Ana Ruiz" size="lg" />
+            <Avatar name="renovate[bot]" bot />
+            <AvatarGroup max={3} users={[{name:'Pau Soler'},{name:'Ana Ruiz'},{name:'Lee Park'},{name:'Mira O'},{name:'Tom B'}]} />
+          </div>
+        </div>
+        <div className="sec"><div className="lbl">Tabs</div>
+          <Tabs value={tab} onChange={setTab} tabs={[{value:'summary',label:'Summary'},{value:'suggest',label:'Suggestions',count:3},{value:'files',label:'Files changed',count:7}]} />
+        </div>
+        <div className="sec"><div className="lbl">Cards</div>
+          <div className="grid">
+            <Card title="google-auth → 2.53.0" actions={<Badge variant="open" dot>Open</Badge>}
+              footer={<><Button size="sm" variant="primary">Review</Button><Button size="sm" variant="ghost">Skip</Button></>}>
+              <p>Bumps google-auth and swaps <b>rsa</b> for <b>cryptography</b>. Verify the Python floor moves to 3.10.</p>
+            </Card>
+            <Card variant="raised" interactive accent title="Highlighted">
+              <p>Raised + interactive + accent bar — used for the selected PR in a list.</p>
+            </Card>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+</body>
+</html>

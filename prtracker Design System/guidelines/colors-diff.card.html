@@ -1,0 +1,32 @@
+<!-- @dsCard group="Colors" viewport="700x230" name="Diff colors" subtitle="Addition / deletion tints for the diff viewer — tuned against the dark canvas" -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body{ margin:0; padding:22px; background:var(--bg-canvas); }
+  .diff{ font-family:var(--font-mono); font-size:var(--mono-base); line-height:var(--lh-code);
+    background:var(--code-bg); border:1px solid var(--border-default); border-radius:var(--radius-md); overflow:hidden; }
+  .ln{ display:grid; grid-template-columns:42px 18px 1fr; align-items:center; }
+  .ln .g{ text-align:right; padding-right:10px; color:var(--text-subtle); font-size:11px; user-select:none; }
+  .ln .s{ text-align:center; color:var(--text-subtle); }
+  .ln .c{ padding:2px 10px 2px 4px; white-space:pre; }
+  .add{ background:var(--diff-add-bg); }
+  .add .g{ background:var(--diff-add-gutter); } .add .s,.add .c{ color:var(--diff-add-text); }
+  .del{ background:var(--diff-del-bg); }
+  .del .g{ background:var(--diff-del-gutter); } .del .s,.del .c{ color:var(--diff-del-text); }
+  .hunk{ background:var(--diff-hunk-bg); color:var(--accent-text); font-size:11px; padding:3px 12px; }
+</style>
+</head>
+<body>
+  <div class="diff">
+    <div class="hunk">@@ -47,6 +47,7 @@ def authorize(scopes):</div>
+    <div class="ln"><span class="g">47</span><span class="s"> </span><span class="c">  creds = google.auth.default()</span></div>
+    <div class="ln del"><span class="g">48</span><span class="s">-</span><span class="c">  import rsa</span></div>
+    <div class="ln add"><span class="g">48</span><span class="s">+</span><span class="c">  from cryptography.hazmat import backends</span></div>
+    <div class="ln add"><span class="g">49</span><span class="s">+</span><span class="c">  backend = backends.default_backend()</span></div>
+    <div class="ln"><span class="g">50</span><span class="s"> </span><span class="c">  return creds.with_scopes(scopes)</span></div>
+  </div>
+</body>
+</html>

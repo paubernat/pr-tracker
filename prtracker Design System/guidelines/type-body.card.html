@@ -1,0 +1,23 @@
+<!-- @dsCard group="Type" viewport="700x230" name="Body & UI text" subtitle="Reading sizes — 14px is the default; summary prose runs at relaxed line-height" -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body{ margin:0; padding:24px; background:var(--bg-canvas); font-family:var(--font-sans); }
+  .b{ padding:8px 0; border-bottom:1px solid var(--border-subtle); display:flex; gap:16px; align-items:baseline; }
+  .b:last-child{ border-bottom:none; }
+  .b p{ flex:1; color:var(--text-body); }
+  .b .m{ font-family:var(--font-mono); font-size:10.5px; color:var(--text-subtle); white-space:nowrap; }
+  .lbl{ text-transform:uppercase; letter-spacing:var(--tracking-caps); font-size:11px; font-weight:600; color:var(--text-muted); }
+</style>
+</head>
+<body>
+  <div class="b"><p style="font-size:16px">Large — emphasised body and intro copy</p><span class="m">16 / lg</span></div>
+  <div class="b"><p style="font-size:14px;line-height:1.65">Base — the default. Summary prose reads at 14px with relaxed 1.65 line-height for comfortable scanning.</p><span class="m">14 / base</span></div>
+  <div class="b"><p style="font-size:13px">Small — secondary text, table cells, field hints</p><span class="m">13 / sm</span></div>
+  <div class="b"><p style="font-size:12px;color:var(--text-muted)">Extra-small — metadata, timestamps, counts</p><span class="m">12 / xs</span></div>
+  <div class="b"><span class="lbl">Caps label — 11px tracked</span><span class="m">11 / 2xs</span></div>
+</body>
+</html>

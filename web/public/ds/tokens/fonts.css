@@ -1,0 +1,12 @@
+/* prtracker webfonts
+ * Geist (UI / display) + JetBrains Mono (code, diffs, metadata).
+ * NOTE: loaded from Google Fonts CDN. To self-host, drop the .woff2 files
+ * into assets/fonts/ and replace these @import lines with @font-face rules.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+:root {
+  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', 'Menlo', monospace;
+}

@@ -1,0 +1,23 @@
+<!-- @dsCard group="Spacing" viewport="700x180" name="Elevation" subtitle="Restrained shadows — dark leans on borders, light on soft shadows" -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body{ margin:0; padding:26px; background:var(--bg-canvas); font-family:var(--font-mono);
+    display:flex; gap:26px; align-items:center; flex-wrap:wrap; }
+  .e{ display:flex; flex-direction:column; gap:10px; align-items:center; }
+  .box{ width:96px; height:58px; background:var(--surface-1); border:1px solid var(--border-subtle);
+    border-radius:var(--radius-md); }
+  .l{ font-size:10.5px; color:var(--text-muted); }
+</style>
+</head>
+<body>
+  <div class="e"><div class="box" style="box-shadow:var(--shadow-xs)"></div><span class="l">xs</span></div>
+  <div class="e"><div class="box" style="box-shadow:var(--shadow-sm)"></div><span class="l">sm · card</span></div>
+  <div class="e"><div class="box" style="box-shadow:var(--shadow-md)"></div><span class="l">md · hover</span></div>
+  <div class="e"><div class="box" style="box-shadow:var(--shadow-pop)"></div><span class="l">pop · menu</span></div>
+  <div class="e"><div class="box" style="box-shadow:var(--shadow-lg)"></div><span class="l">lg · dialog</span></div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!-- @dsCard group="Components" viewport="700x520" name="Forms" subtitle="Buttons, inputs, selects, toggles" -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body{ margin:0; padding:34px 36px; background:var(--bg-canvas); font-family:var(--font-sans); }
+  .sec{ padding-bottom:30px; margin-bottom:30px; border-bottom:1px solid var(--border-subtle); }
+  .sec:last-child{ padding-bottom:0; margin-bottom:0; border-bottom:none; }
+  .lbl{ text-transform:uppercase; letter-spacing:var(--tracking-caps); font-size:10px; font-weight:600;
+    color:var(--text-subtle); margin-bottom:16px; }
+  .row{ display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  .row + .row{ margin-top:14px; }
+  .col{ display:grid; grid-template-columns:1fr 1fr; gap:18px; max-width:540px; }
+  .col + .col{ margin-top:18px; }
+  .stack{ display:flex; gap:26px; align-items:center; flex-wrap:wrap; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script type="text/babel">
+  const { Button, IconButton, Input, Textarea, Select, Checkbox, Radio, RadioGroup, Switch } = window.PrtrackerDesignSystem_2268ce;
+  const I = ({ n }) => { const r = React.useRef(); React.useEffect(()=>{ if(r.current){ r.current.innerHTML=`<i data-lucide="${n}"></i>`; lucide.createIcons({ attrs:{width:16,height:16} }); } }); return <span ref={r} style={{display:'inline-flex'}}/>; };
+
+  function Demo(){
+    const [merge,setMerge] = React.useState('squash');
+    return (
+      <div>
+        <div className="sec"><div className="lbl">Buttons</div>
+          <div className="row">
+            <Button variant="primary" iconLeft={<I n="check-check"/>}>Submit review</Button>
+            <Button variant="secondary">Re-run summary</Button>
+            <Button variant="ghost">Dismiss</Button>
+            <Button variant="danger">Close PR</Button>
+          </div>
+          <div className="row">
+            <Button size="sm">Small</Button>
+            <Button size="lg" variant="primary">Large</Button>
+            <Button loading>Loading</Button>
+            <Button disabled>Disabled</Button>
+            <IconButton label="Refresh" variant="outline"><I n="refresh-cw"/></IconButton>
+          </div>
+        </div>
+        <div className="sec"><div className="lbl">Inputs &amp; selection</div>
+          <div className="col">
+            <Input label="Organization" placeholder="lookiero" iconLeft={<I n="folder-git-2"/>} />
+            <Select label="Sort by" options={[{value:'t',label:'Most recent'},{value:'s',label:'By status'},{value:'r',label:'By repo'}]} />
+          </div>
+          <div className="col" style={{gridTemplateColumns:'1fr'}}>
+            <Textarea label="Review comment" placeholder="Leave a note for the author…" />
+          </div>
+        </div>
+        <div className="sec"><div className="lbl">Toggles</div>
+          <div className="stack">
+            <Checkbox label="Include closed PRs" defaultChecked />
+            <Switch label="Auto-summarize" defaultChecked />
+            <RadioGroup name="m" row value={merge} onChange={setMerge} options={[{value:'merge',label:'Merge'},{value:'squash',label:'Squash'},{value:'rebase',label:'Rebase'}]} />
+          </div>
+        </div>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+</body>
+</html>

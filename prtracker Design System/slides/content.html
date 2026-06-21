@@ -1,0 +1,43 @@
+<!-- @dsCard group="Slides" viewport="1280x720" name="Content slide" subtitle="Heading + points beside a code/diff panel" -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body{ margin:0; width:1280px; height:720px; overflow:hidden; background:var(--slate-950);
+    font-family:var(--font-sans); padding:90px 110px; box-sizing:border-box; display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center; }
+  .eyebrow{ font-family:var(--font-mono); font-size:13px; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); }
+  h2{ font-size:42px; font-weight:600; letter-spacing:-0.03em; color:var(--text-strong); margin:14px 0 30px; line-height:1.1; }
+  ul{ margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:20px; }
+  li{ display:flex; gap:14px; font-size:19px; color:var(--text-body); line-height:1.45; }
+  li b{ color:var(--text-strong); font-weight:600; }
+  .dot{ flex:none; width:9px; height:9px; border-radius:50%; background:var(--accent); margin-top:8px; }
+  /* code panel */
+  .panel{ background:var(--code-bg); border:1px solid var(--border-default); border-radius:12px; overflow:hidden; box-shadow:var(--shadow-md); }
+  .panel .h{ background:var(--diff-hunk-bg); color:var(--accent-text); font-family:var(--font-mono); font-size:13px; padding:8px 16px; }
+  .panel .ln{ font-family:var(--font-mono); font-size:15px; line-height:1.7; padding:1px 16px; white-space:pre; }
+  .panel .del{ background:var(--diff-del-bg); color:var(--diff-del-text); }
+  .panel .add{ background:var(--diff-add-bg); color:var(--diff-add-text); }
+  .panel .ctx{ color:var(--text-muted); }
+</style>
+</head>
+<body>
+  <div>
+    <div class="eyebrow">How it works</div>
+    <h2>Three things on every PR</h2>
+    <ul>
+      <li><span class="dot"></span><span><b>Summary</b> — what the change does, in plain language.</span></li>
+      <li><span class="dot"></span><span><b>Suggestions</b> — a drafted review comment you can send in one click.</span></li>
+      <li><span class="dot"></span><span><b>Diff</b> — files changed, with inline notes from Claude and teammates.</span></li>
+    </ul>
+  </div>
+  <div class="panel">
+    <div class="h">@@ poetry.lock — google-auth 2.53.0</div>
+    <div class="ln ctx">  description = "Google Auth Library"</div>
+    <div class="ln del">- rsa = ">=3.1.4,&lt;5"</div>
+    <div class="ln add">+ cryptography = ">=38.0.3"</div>
+    <div class="ln ctx">  pyasn1-modules = ">=0.2.1"</div>
+  </div>
+</body>
+</html>

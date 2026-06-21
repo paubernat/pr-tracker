@@ -1,0 +1,1 @@
+1. Integrating with jira and checking si la tarjeta se ha realizado correctamente.

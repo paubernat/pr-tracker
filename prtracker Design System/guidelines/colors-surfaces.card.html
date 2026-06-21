@@ -1,0 +1,36 @@
+<!-- @dsCard group="Colors" viewport="700x210" name="Surfaces & text (dark)" subtitle="Layered surfaces, borders and the text hierarchy on the default dark theme" -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body{ margin:0; padding:22px; background:var(--bg-app); font-family:var(--font-sans); }
+  .stack{ display:flex; gap:14px; align-items:stretch; }
+  .surfaces{ flex:1; display:flex; flex-direction:column; gap:8px; }
+  .s{ padding:9px 13px; border-radius:var(--radius-sm); border:1px solid var(--border-subtle);
+    font-family:var(--font-mono); font-size:11px; color:var(--text-muted); display:flex; justify-content:space-between; }
+  .text{ flex:1; display:flex; flex-direction:column; gap:7px; justify-content:center;
+    padding:14px 16px; background:var(--surface-1); border:1px solid var(--border-default); border-radius:var(--radius-md); }
+  .text div{ font-size:14px; }
+</style>
+</head>
+<body>
+  <div class="stack">
+    <div class="surfaces">
+      <div class="s" style="background:var(--bg-app)"><span>bg-app</span></div>
+      <div class="s" style="background:var(--surface-1)"><span>surface-1</span></div>
+      <div class="s" style="background:var(--surface-2)"><span>surface-2</span></div>
+      <div class="s" style="background:var(--surface-3)"><span>surface-3</span></div>
+      <div class="s" style="background:var(--surface-inset)"><span>surface-inset</span></div>
+    </div>
+    <div class="text">
+      <div style="color:var(--text-strong);font-weight:600;font-size:16px">text-strong — titles</div>
+      <div style="color:var(--text-body)">text-body — default reading copy</div>
+      <div style="color:var(--text-muted)">text-muted — metadata, captions</div>
+      <div style="color:var(--text-subtle)">text-subtle — gutters, hints</div>
+      <div style="color:var(--accent-text);font-weight:500">accent-text — links</div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!-- @dsCard group="Spacing" viewport="700x160" name="Radii" subtitle="Small, restrained corners — controls 6px, cards 10px, pills full" -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body{ margin:0; padding:22px; background:var(--bg-canvas); font-family:var(--font-mono);
+    display:flex; gap:18px; align-items:flex-end; flex-wrap:wrap; }
+  .r{ display:flex; flex-direction:column; gap:8px; align-items:center; }
+  .box{ width:62px; height:62px; background:var(--surface-2); border:1px solid var(--border-strong);
+    border-top:2px solid var(--accent); border-right:2px solid var(--accent); }
+  .l{ font-size:10.5px; color:var(--text-muted); } .v{ font-size:10px; color:var(--text-subtle); }
+</style>
+</head>
+<body>
+  <div class="r"><div class="box" style="border-radius:4px"></div><span class="l">xs</span><span class="v">4</span></div>
+  <div class="r"><div class="box" style="border-radius:6px"></div><span class="l">sm · control</span><span class="v">6</span></div>
+  <div class="r"><div class="box" style="border-radius:8px"></div><span class="l">md</span><span class="v">8</span></div>
+  <div class="r"><div class="box" style="border-radius:10px"></div><span class="l">lg · card</span><span class="v">10</span></div>
+  <div class="r"><div class="box" style="border-radius:14px"></div><span class="l">xl · dialog</span><span class="v">14</span></div>
+  <div class="r"><div class="box" style="border-radius:999px"></div><span class="l">pill</span><span class="v">∞</span></div>
+</body>
+</html>

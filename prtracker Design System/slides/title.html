@@ -1,0 +1,38 @@
+<!-- @dsCard group="Slides" viewport="1280x720" name="Title slide" subtitle="Cover — logomark, big claim, dark canvas" -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body{ margin:0; width:1280px; height:720px; overflow:hidden; background:var(--slate-950);
+    font-family:var(--font-sans); position:relative; display:flex; flex-direction:column; justify-content:center; padding:0 110px; box-sizing:border-box; }
+  body::after{ content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(1100px 520px at 88% -8%, rgba(88,166,255,.14), transparent 60%); }
+  .brand{ position:absolute; top:56px; left:110px; display:flex; align-items:center; gap:11px; z-index:1; }
+  .brand .nm{ font-size:21px; font-weight:600; color:var(--text-strong); letter-spacing:-0.02em; }
+  .eyebrow{ font-family:var(--font-mono); font-size:14px; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); margin-bottom:26px; z-index:1; }
+  h1{ font-size:78px; line-height:1.04; font-weight:600; letter-spacing:-0.03em; color:var(--text-strong); max-width:18ch; z-index:1; }
+  .accent{ color:var(--accent); }
+  p.sub{ margin-top:30px; font-size:23px; color:var(--text-muted); max-width:46ch; line-height:1.5; z-index:1; }
+  .foot{ position:absolute; bottom:54px; left:110px; right:110px; display:flex; justify-content:space-between;
+    font-family:var(--font-mono); font-size:13px; color:var(--text-subtle); z-index:1; }
+</style>
+</head>
+<body>
+  <div class="brand">
+    <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+      <path d="M9 9.5 V22.5" stroke="#f3f5f9" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M9 12.5 C9 18, 14 18.5, 18.5 18.5 L23 18.5" stroke="#58a6ff" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+      <circle cx="9" cy="7.5" r="3" fill="none" stroke="#f3f5f9" stroke-width="2.4"/>
+      <circle cx="9" cy="24.5" r="3" fill="none" stroke="#f3f5f9" stroke-width="2.4"/>
+      <circle cx="25" cy="18.5" r="3" fill="#58a6ff"/>
+    </svg>
+    <span class="nm">prtracker</span>
+  </div>
+  <div class="eyebrow">Pull-request intelligence</div>
+  <h1>Every open PR, <span class="accent">summarized</span> before you read a line.</h1>
+  <p class="sub">prtracker reads your org's repos, writes the summary, drafts the review, and shows the diff — so review starts where it matters.</p>
+  <div class="foot"><span>lookiero / engineering</span><span>2026</span></div>
+</body>
+</html>

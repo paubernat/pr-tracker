@@ -1,0 +1,177 @@
+/* prtracker — Color system
+ * Dark-first. A cool, calm slate neutral scale + a confident blue accent,
+ * plus PR-state semantics (open/merged/closed/draft) and diff add/del.
+ * Base palette values are theme-agnostic; semantic aliases below switch
+ * per theme via [data-theme].
+ */
+
+:root {
+  /* ---- Brand blue ---- */
+  --blue-50:  #e8f1ff;
+  --blue-100: #cfe2ff;
+  --blue-200: #a6caff;
+  --blue-300: #79adff;
+  --blue-400: #58a6ff;
+  --blue-500: #388bfd;
+  --blue-600: #1f6feb;
+  --blue-700: #1858c4;
+  --blue-800: #14459b;
+  --blue-900: #11357a;
+
+  /* ---- Cool slate neutrals ---- */
+  --slate-0:   #ffffff;
+  --slate-25:  #f7f9fb;
+  --slate-50:  #eef1f5;
+  --slate-100: #e2e7ee;
+  --slate-200: #cdd4df;
+  --slate-300: #aab3c2;
+  --slate-400: #8b95a7;
+  --slate-500: #6e7889;
+  --slate-600: #515a6b;
+  --slate-700: #353d4d;
+  --slate-800: #232a37;
+  --slate-850: #1a1f29;
+  --slate-900: #141821;
+  --slate-925: #0f131b;
+  --slate-950: #0a0d13;
+
+  /* ---- Semantic hues (raw) ---- */
+  --green-400: #3fb950;
+  --green-500: #2ea043;
+  --green-600: #1a7f37;
+  --red-400:   #ff7b72;
+  --red-500:   #f85149;
+  --red-600:   #cf222e;
+  --purple-400:#c297ff;
+  --purple-500:#a371f7;
+  --purple-600:#8250df;
+  --amber-400: #e3b341;
+  --amber-500: #d29922;
+  --amber-600: #9a6700;
+}
+
+/* =========================================================
+   DARK THEME (default)
+   ========================================================= */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-app:       var(--slate-950);
+  --bg-canvas:    var(--slate-925);
+  --surface-1:    var(--slate-900);
+  --surface-2:    var(--slate-850);
+  --surface-3:    var(--slate-800);
+  --surface-raised: #1c222d;
+  --surface-overlay: #1e2530;
+  --surface-inset:  #0c0f16;
+
+  /* Text */
+  --text-strong:  #f3f5f9;
+  --text-body:    #cdd4df;
+  --text-muted:   #8b95a7;
+  --text-subtle:  #6e7889;
+  --text-on-accent: #ffffff;
+
+  /* Borders */
+  --border-subtle: #20262f;
+  --border-default:#2b3340;
+  --border-strong: #3a4453;
+  --border-focus:  var(--blue-400);
+
+  /* Accent */
+  --accent:        var(--blue-400);
+  --accent-hover:  var(--blue-300);
+  --accent-press:  var(--blue-500);
+  --accent-soft:   rgba(88,166,255,0.14);
+  --accent-text:   var(--blue-400);
+  --ring:          rgba(88,166,255,0.40);
+
+  /* AI — every Claude/AI surface uses the "merged" purple */
+  --ai:        var(--purple-400);
+  --ai-text:   var(--purple-400);
+  --ai-soft:   rgba(163,113,247,0.16);
+  --ai-border: rgba(163,113,247,0.42);
+
+  /* PR / semantic states */
+  --state-open:    var(--green-400);
+  --state-open-soft:   rgba(63,185,80,0.15);
+  --state-merged:  var(--purple-400);
+  --state-merged-soft: rgba(163,113,247,0.16);
+  --state-closed:  var(--red-400);
+  --state-closed-soft: rgba(248,81,73,0.15);
+  --state-draft:   var(--slate-400);
+  --state-draft-soft:  rgba(139,149,167,0.15);
+  --state-warn:    var(--amber-400);
+  --state-warn-soft:   rgba(227,179,65,0.15);
+
+  /* Diff */
+  --diff-add-bg:   rgba(63,185,80,0.13);
+  --diff-add-gutter: rgba(63,185,80,0.22);
+  --diff-add-text: #6fd47e;
+  --diff-del-bg:   rgba(248,81,73,0.12);
+  --diff-del-gutter: rgba(248,81,73,0.22);
+  --diff-del-text: #ff938c;
+  --diff-hunk-bg:  rgba(88,166,255,0.08);
+  --code-bg:       var(--surface-inset);
+}
+
+/* =========================================================
+   LIGHT THEME
+   ========================================================= */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-app:       var(--slate-25);
+  --bg-canvas:    #ffffff;
+  --surface-1:    #ffffff;
+  --surface-2:    var(--slate-25);
+  --surface-3:    var(--slate-50);
+  --surface-raised: #ffffff;
+  --surface-overlay: #ffffff;
+  --surface-inset:  var(--slate-25);
+
+  --text-strong:  #1a1f29;
+  --text-body:    #353d4d;
+  --text-muted:   #6e7889;
+  --text-subtle:  #8b95a7;
+  --text-on-accent: #ffffff;
+
+  --border-subtle: #eef1f5;
+  --border-default:#d8dee6;
+  --border-strong: #c2cad6;
+  --border-focus:  var(--blue-600);
+
+  --accent:        var(--blue-600);
+  --accent-hover:  var(--blue-700);
+  --accent-press:  var(--blue-800);
+  --accent-soft:   rgba(31,111,235,0.10);
+  --accent-text:   var(--blue-600);
+  --ring:          rgba(31,111,235,0.30);
+
+  --ai:        var(--purple-600);
+  --ai-text:   var(--purple-600);
+  --ai-soft:   #f0e8ff;
+  --ai-border: rgba(130,80,223,0.34);
+
+  --state-open:    var(--green-600);
+  --state-open-soft:   #dafbe1;
+  --state-merged:  var(--purple-600);
+  --state-merged-soft: #f0e8ff;
+  --state-closed:  var(--red-600);
+  --state-closed-soft: #ffebe9;
+  --state-draft:   var(--slate-500);
+  --state-draft-soft:  var(--slate-50);
+  --state-warn:    var(--amber-600);
+  --state-warn-soft:   #fff8c5;
+
+  --diff-add-bg:   #e6ffec;
+  --diff-add-gutter: #ccffd8;
+  --diff-add-text: #1a7f37;
+  --diff-del-bg:   #ffebe9;
+  --diff-del-gutter: #ffd7d5;
+  --diff-del-text: #cf222e;
+  --diff-hunk-bg:  #ddf4ff;
+  --code-bg:       var(--slate-25);
+}

@@ -1,0 +1,10 @@
+node_modules/
+web/dist/
+.DS_Store
+*.log
+
+# Python / agent layer
+__pycache__/
+.venv/
+.env
+.ipynb_checkpoints/

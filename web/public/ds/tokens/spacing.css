@@ -1,0 +1,33 @@
+/* prtracker — Spacing & layout
+ * 4px base grid. Comfortable density.
+ */
+:root {
+  --space-0: 0;
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 6px;
+  --space-4: 8px;
+  --space-5: 12px;
+  --space-6: 16px;
+  --space-7: 20px;
+  --space-8: 24px;
+  --space-9: 32px;
+  --space-10: 40px;
+  --space-11: 48px;
+  --space-12: 64px;
+  --space-13: 80px;
+  --space-14: 96px;
+
+  /* Semantic */
+  --gap-inline: var(--space-4);    /* between inline items in a row */
+  --gap-stack: var(--space-5);     /* between stacked blocks */
+  --pad-control: var(--space-5);   /* button/input horizontal padding */
+  --pad-card: var(--space-7);      /* card interior */
+  --pad-section: var(--space-9);
+
+  /* Layout rails */
+  --sidebar-w: 248px;
+  --content-max: 1080px;
+  --row-h: 44px;            /* min hit target */
+  --topbar-h: 56px;
+}

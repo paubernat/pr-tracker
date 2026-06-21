@@ -1,0 +1,35 @@
+{
+  "name": "prtracker",
+  "version": "1.0.0",
+  "description": "Seguimiento de PRs abiertas de una organización de GitHub por snapshots, con resúmenes y sugerencias generados por Claude (claude -p). Cero dependencias.",
+  "bin": {
+    "prtracker": "prtracker.js"
+  },
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "prtracker.js",
+    "engine/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node prtracker.js",
+    "server": "node server/index.js",
+    "test": "node --test \"test/*.test.js\"",
+    "web:dev": "npm --prefix web run dev",
+    "web:build": "npm --prefix web run build",
+    "web:test": "npm --prefix web test"
+  },
+  "keywords": [
+    "github",
+    "pull-requests",
+    "cli",
+    "claude",
+    "gh"
+  ],
+  "license": "MIT",
+  "private": true
+}

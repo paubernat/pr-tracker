@@ -1,0 +1,22 @@
+<!-- @dsCard group="Spacing" viewport="700x200" name="Spacing scale" subtitle="4px base grid — semantic tokens build from these steps" -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body{ margin:0; padding:22px; background:var(--bg-canvas); font-family:var(--font-mono); }
+  .row{ display:flex; align-items:center; gap:12px; padding:3px 0; }
+  .bar{ height:14px; background:var(--accent-soft); border-left:2px solid var(--accent); border-radius:2px; }
+  .lbl{ width:70px; font-size:11px; color:var(--text-body); }
+  .px{ font-size:11px; color:var(--text-subtle); }
+</style>
+</head>
+<body id="b"></body>
+<script>
+  const t = [['space-2',4],['space-4',8],['space-5',12],['space-6',16],['space-7',20],['space-8',24],['space-9',32],['space-10',40],['space-11',48],['space-12',64]];
+  document.getElementById('b').innerHTML = t.map(([n,v]) =>
+    `<div class="row"><span class="lbl">${n}</span><span class="bar" style="width:${v}px"></span><span class="px">${v}px</span></div>`
+  ).join('');
+</script>
+</html>

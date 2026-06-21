@@ -1,0 +1,27 @@
+<!-- @dsCard group="Type" viewport="700x230" name="Mono / code" subtitle="JetBrains Mono — diffs, repo names, branches, PR metadata" -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body{ margin:0; padding:24px; background:var(--bg-canvas); font-family:var(--font-mono); }
+  .specimen{ font-size:30px; color:var(--text-strong); font-weight:500; letter-spacing:-0.01em; }
+  .glyphs{ font-size:13px; color:var(--text-muted); margin-top:6px; }
+  .uses{ margin-top:18px; display:flex; flex-direction:column; gap:9px; font-size:13px; }
+  .uses span{ color:var(--text-body); }
+  .k{ color:var(--text-subtle); }
+  .br{ color:var(--accent-text); }
+  .add{ color:var(--diff-add-text); } .del{ color:var(--diff-del-text); }
+</style>
+</head>
+<body>
+  <div class="specimen">renovate/google-auth-2.x</div>
+  <div class="glyphs">0123456789 · {}[]()&lt;&gt; · =&gt; != === · il1 O0 · @#$%&amp;*</div>
+  <div class="uses">
+    <span><span class="k">repo</span> lookiero/<span class="br">buying-recommendation</span>#59</span>
+    <span><span class="k">diff</span> <span class="add">+1,204</span> <span class="del">−38</span> · 7 files</span>
+    <span><span class="k">run</span> 0 tokens · 0 Claude calls · $0.0000</span>
+  </div>
+</body>
+</html>

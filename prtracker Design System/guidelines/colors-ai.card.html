@@ -1,0 +1,28 @@
+<!-- @dsCard group="Colors" viewport="700x170" name="AI / Claude purple" subtitle="Every AI surface — summaries, Explain, line answers — uses the merged purple" -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body{ margin:0; padding:22px; background:var(--bg-canvas); font-family:var(--font-sans); display:flex; gap:16px; align-items:stretch; }
+  .swatch{ flex:none; width:150px; border-radius:var(--radius-md); background:var(--ai); display:flex; align-items:flex-end; padding:10px; }
+  .swatch span{ font-family:var(--font-mono); font-size:11px; color:#fff; font-weight:500; }
+  .demo{ flex:1; display:flex; flex-direction:column; gap:10px; justify-content:center; }
+  .chip{ display:inline-flex; align-items:center; gap:7px; align-self:flex-start; padding:7px 13px; border-radius:var(--radius-md);
+    background:var(--ai-soft); border:1px solid var(--ai-border); color:var(--ai-text); font-size:13px; font-weight:500; }
+  .btn{ display:inline-flex; align-items:center; gap:7px; align-self:flex-start; padding:8px 14px; border-radius:var(--radius-sm);
+    background:var(--ai); color:#fff; font-size:13px; font-weight:500; }
+  .note{ font-size:12px; color:var(--text-muted); }
+  .dot{ width:8px; height:8px; border-radius:50%; background:currentColor; }
+</style>
+</head>
+<body>
+  <div class="swatch"><span>--ai</span></div>
+  <div class="demo">
+    <span class="btn">✦ Explain</span>
+    <span class="chip"><span class="dot"></span>Summary · poetry.lock</span>
+    <span class="note"><b style="color:var(--text-body)">--ai · --ai-soft · --ai-border · --ai-text.</b> Aliased to the merged-PR purple. Reserved strictly for AI output so "this came from Claude" reads instantly — never for primary actions, which stay blue.</span>
+  </div>
+</body>
+</html>

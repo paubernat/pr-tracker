@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prtracker</title>
+<!-- Design-system tokens + webfonts. styles.css @imports ./tokens/*.css (served from /ds/). -->
+<link rel="stylesheet" href="/ds/styles.css">
+<style>html, body { height: 100%; } body { margin: 0; overflow: hidden; }</style>
+</head>
+<body>
+<div id="app"></div>
+
+<!-- Classic globals, loaded in order BEFORE the module entry.
+     The DS bundle references a global `React`, so React must come first. -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="/ds/_ds_bundle.js"></script>
+<!-- Mock data (window.PRT_DATA / PRT_DIFF / PRT_INSIGHTS / PRT_DEEP). Phase 1 replaces this with a fetch. -->
+<script src="/ds/data.js"></script>
+
+<!-- App. Vite compiles the JSX (esbuild classic transform → React.createElement against the global React). -->
+<script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

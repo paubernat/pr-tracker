@@ -1,0 +1,29 @@
+<!-- @dsCard group="Colors" viewport="700x210" name="Slate neutrals" subtitle="Cool-tinted neutral ramp — surfaces, borders and text derive from these" -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body{ margin:0; padding:22px; background:var(--bg-canvas); }
+  .row{ display:flex; gap:0; border-radius:var(--radius-md); overflow:hidden; box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle); }
+  .sw{ flex:1; height:78px; display:flex; align-items:flex-end; padding:7px 7px; }
+  .sw span{ font-family:var(--font-mono); font-size:9.5px; font-weight:500; }
+  .lt span{ color:rgba(10,13,19,.7); }
+  .dk span{ color:rgba(255,255,255,.7); }
+  .cap{ margin-top:12px; font-family:var(--font-sans); font-size:11px; color:var(--text-muted); }
+  .cap b{ color:var(--text-body); font-weight:600; }
+</style>
+</head>
+<body>
+  <div class="row" id="row"></div>
+  <div class="cap"><b>0 → 950.</b> App background sits at 950/925; cards at 900; borders at 800; muted text at 400–500.</div>
+  <script>
+    const steps = ['0','25','50','100','200','300','400','500','600','700','800','850','900','925','950'];
+    document.getElementById('row').innerHTML = steps.map(s => {
+      const lt = Number(s) <= 300 || s==='25';
+      return `<div class="sw ${lt?'lt':'dk'}" style="background:var(--slate-${s})"><span>${s}</span></div>`;
+    }).join('');
+  </script>
+</body>
+</html>

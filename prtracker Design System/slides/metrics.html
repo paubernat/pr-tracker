@@ -1,0 +1,29 @@
+<!-- @dsCard group="Slides" viewport="1280x720" name="Metrics slide" subtitle="Big mono figures with labels" -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body{ margin:0; width:1280px; height:720px; overflow:hidden; background:var(--slate-950);
+    font-family:var(--font-sans); padding:96px 110px; box-sizing:border-box; display:flex; flex-direction:column; }
+  .eyebrow{ font-family:var(--font-mono); font-size:14px; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); }
+  h2{ font-size:44px; font-weight:600; letter-spacing:-0.03em; color:var(--text-strong); margin-top:14px; }
+  .grid{ margin-top:auto; display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+  .stat{ border-top:2px solid var(--border-default); padding-top:24px; }
+  .stat .v{ font-family:var(--font-mono); font-size:74px; font-weight:600; color:var(--text-strong); letter-spacing:-0.03em; line-height:1; }
+  .stat .v .u{ font-size:38px; color:var(--accent); }
+  .stat .l{ margin-top:16px; font-size:18px; color:var(--text-muted); line-height:1.4; }
+  .stat.lead{ border-top-color:var(--accent); }
+</style>
+</head>
+<body>
+  <div class="eyebrow">One nightly run</div>
+  <h2>What a single pass covers</h2>
+  <div class="grid">
+    <div class="stat lead"><div class="v">11</div><div class="l">open PRs read &amp; summarized across 3 repos</div></div>
+    <div class="stat"><div class="v">18.4<span class="u">k</span></div><div class="l">tokens · the entire review backlog</div></div>
+    <div class="stat"><div class="v"><span class="u">$</span>0.21</div><div class="l">total cost for the run</div></div>
+  </div>
+</body>
+</html>

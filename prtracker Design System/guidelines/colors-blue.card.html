@@ -1,0 +1,33 @@
+<!-- @dsCard group="Colors" viewport="700x190" name="Brand blue" subtitle="Accent scale — 400 is the dark-theme accent, 600 the light-theme accent" -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body{ margin:0; padding:22px; background:var(--bg-canvas); }
+  .row{ display:flex; gap:0; border-radius:var(--radius-md); overflow:hidden; box-shadow:var(--shadow-sm); }
+  .sw{ flex:1; height:78px; display:flex; align-items:flex-end; padding:7px 8px; }
+  .sw span{ font-family:var(--font-mono); font-size:10px; color:rgba(255,255,255,.92); font-weight:500; }
+  .sw.dk span{ color:rgba(255,255,255,.78); }
+  .cap{ display:flex; gap:14px; margin-top:12px; }
+  .cap div{ font-family:var(--font-sans); font-size:11px; color:var(--text-muted); }
+  .cap b{ color:var(--text-body); font-weight:600; }
+</style>
+</head>
+<body>
+  <div class="row" id="row"></div>
+  <div class="cap">
+    <div><b>--accent</b> · blue-400 (dark)</div>
+    <div><b>--accent</b> · blue-600 (light)</div>
+    <div>Used for primary actions, links, focus rings, selection</div>
+  </div>
+  <script>
+    const steps = [50,100,200,300,400,500,600,700,800,900];
+    document.getElementById('row').innerHTML = steps.map(s => {
+      const dark = s <= 200;
+      return `<div class="sw ${dark?'dk':''}" style="background:var(--blue-${s})"><span>${s}</span></div>`;
+    }).join('');
+  </script>
+</body>
+</html>
